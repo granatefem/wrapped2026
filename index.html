@@ -22,7 +22,7 @@ html,body{height:100%;background:#0b090d;overflow:hidden;font-family:system-ui,s
 <div id="st"><div id="fr"><div id="bars"></div><button class="tap" id="l" aria-label="Anterior"></button><button class="tap" id="r" aria-label="Siguiente"></button></div></div>
 <script>
 {
-const N=14,fr=document.getElementById('fr'),bars=document.getElementById('bars');let i=0;
+const N=16,fr=document.getElementById('fr'),bars=document.getElementById('bars');let i=0;
 const imgs=[];
 for(let k=1;k<=N;k++){const im=document.createElement('img');im.alt='Página '+k;im.decoding='async';im.dataset.src='p/'+String(k).padStart(2,'0')+'.jpg';fr.insertBefore(im,bars);imgs.push(im);bars.appendChild(document.createElement('i'));}
 const B=[...bars.children];
