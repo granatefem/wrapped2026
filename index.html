@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Granate Mecánico Wrapped 2026 — Historias</title>
+<meta name="claude:search" content="Resumen de temporada estilo Wrapped para un equipo de fútbol femenino, en formato de historias verticales. Se avanza tocando la pantalla, página por página. Fondos oscuros granulados con luces bordó y lila, números gigantes y ranking de goleadoras. Recap tipo stories de Instagram con estadísticas del torneo.">
+<style>
+/* VOICE historias  IDEA stories de Instagram  PICTURE cada página renderizada  COLOUR negro #161219  LAYOUT pantalla completa 9:16 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b090d;overflow:hidden;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#st{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#fr{position:relative;height:100%;max-width:100%;aspect-ratio:9/16;background:#161219;overflow:hidden}
+@supports not (aspect-ratio:1){#fr{width:56.25vh}}
+#fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .35s ease,transform .5s ease}
+#fr img.on{opacity:1;transform:none}
+#bars{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:3px;z-index:5}
+#bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+#bars i.d{background:#fff}
+.tap{position:absolute;top:0;bottom:0;z-index:4;background:none;border:0;cursor:pointer}
+#l{left:0;width:35%}#r{right:0;width:65%}
+.tap:focus-visible{outline:2px solid #afa5ff;outline-offset:-4px}
+</style></head><body>
+<div id="st"><div id="fr"><div id="bars"></div><button class="tap" id="l" aria-label="Anterior"></button><button class="tap" id="r" aria-label="Siguiente"></button></div></div>
+<script>
+{
+const N=14,fr=document.getElementById('fr'),bars=document.getElementById('bars');let i=0;
+const imgs=[];
+for(let k=1;k<=N;k++){const im=document.createElement('img');im.alt='Página '+k;im.decoding='async';im.dataset.src='p/'+String(k).padStart(2,'0')+'.jpg';fr.insertBefore(im,bars);imgs.push(im);bars.appendChild(document.createElement('i'));}
+const B=[...bars.children];
+const load=k=>{const im=imgs[k];if(im&&!im.src)im.src=im.dataset.src;};
+const go=n=>{i=Math.max(0,Math.min(N-1,n));[i,i+1,i+2,i-1].forEach(load);imgs.forEach((im,k)=>im.classList.toggle('on',k===i));B.forEach((b,k)=>b.classList.toggle('d',k<=i));};
+document.getElementById('r').addEventListener('click',()=>go(i+1));
+document.getElementById('l').addEventListener('click',()=>go(i-1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+go(0);
+}
+</script></body></html>
